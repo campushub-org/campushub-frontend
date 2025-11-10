@@ -57,7 +57,7 @@ export const Navbar = ({ user, userRole }: NavbarProps) => {
     { path: "/rooms", label: "Salles", icon: DoorOpen },
     { path: "/notifications", label: "Notifications", icon: Bell },
     { path: "/stats", label: "Statistiques", icon: BarChart3 },
-    { path: "/profile", label: "Profil", icon: HelpCircle },
+    { path: "/support", label: "Support", icon: HelpCircle },
   ];
 
   const getInitials = () => {

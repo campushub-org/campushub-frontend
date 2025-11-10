@@ -4,7 +4,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { User } from "@supabase/supabase-js";
 import { useNavigate } from "react-router-dom";
 import { ClipboardList, Clock } from "lucide-react";
-import examsBg from "@/assets/exams-bg.jpg";
 
 const Exams = () => {
   const navigate = useNavigate();
@@ -27,12 +26,7 @@ const Exams = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar user={user} userRole={userRole} />
-      <div 
-        className="relative min-h-[calc(100vh-4rem)] bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${examsBg})` }}
-      >
-        <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
-        <main className="container relative py-8">
+      <main className="container py-8">
         <div className="flex items-center gap-3 mb-6">
           <ClipboardList className="h-8 w-8 text-primary" />
           <h1 className="text-3xl font-bold">Examens</h1>
@@ -42,7 +36,6 @@ const Exams = () => {
           <p className="text-muted-foreground">Fonctionnalité en développement</p>
         </div>
       </main>
-      </div>
     </div>
   );
 };
