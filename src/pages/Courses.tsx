@@ -1,0 +1,43 @@
+import { Navbar } from "@/components/Navbar";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { User } from "@supabase/supabase-js";
+import { useNavigate } from "react-router-dom";
+import { BookOpen, Clock } from "lucide-react";
+
+const Courses = () => {
+  const navigate = useNavigate();
+  const [user, setUser] = useState<User | null>(null);
+  const [userRole, setUserRole] = useState<string>("");
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        navigate("/auth");
+      } else {
+        setUser(session.user);
+        setUserRole(session.user.user_metadata?.role || "student");
+      }
+    });
+  }, [navigate]);
+
+  if (!user) return null;
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar user={user} userRole={userRole} />
+      <main className="container py-8">
+        <div className="flex items-center gap-3 mb-6">
+          <BookOpen className="h-8 w-8 text-primary" />
+          <h1 className="text-3xl font-bold">Supports de cours</h1>
+        </div>
+        <div className="bg-card rounded-lg border p-8 text-center">
+          <Clock className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
+          <p className="text-muted-foreground">Fonctionnalité en développement</p>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default Courses;
