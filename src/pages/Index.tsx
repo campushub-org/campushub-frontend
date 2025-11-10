@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { DashboardCard } from "@/components/DashboardCard";
 import { BookOpen, Calendar, ClipboardList, Users, TrendingUp, Clock } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import dashboardBg from "@/assets/dashboard-bg.jpg";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -99,8 +100,12 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar user={user} userRole={userRole} />
-      
-      <main className="container py-8 space-y-8">
+      <div 
+        className="relative min-h-[calc(100vh-4rem)] bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${dashboardBg})` }}
+      >
+        <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
+        <main className="container relative py-8 space-y-8">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{dashboardContent.title}</h1>
           <p className="text-muted-foreground mt-2">
@@ -169,6 +174,7 @@ const Index = () => {
           </div>
         </div>
       </main>
+      </div>
     </div>
   );
 };
